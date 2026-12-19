@@ -1,0 +1,47 @@
+
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="160dp"
+    android:height="160dp"
+    android:viewportWidth="100"
+    android:viewportHeight="100">
+
+    <!-- Грозовое облако -->
+    <path
+        android:fillColor="#546E7A"
+        android:pathData="M25,62
+            C10,62 7,42 21,34
+            C20,15 43,7 56,22
+            C73,13 91,28 87,43
+            C100,57 86,65 75,65
+            L25,62 Z" />
+
+    <!-- Нижняя часть облака -->
+    <path
+        android:fillColor="#37474F"
+        android:pathData="M25,62
+            C10,62 7,42 21,34
+            C32,47 49,43 60,49
+            C72,56 84,47 87,43
+            C100,57 86,65 75,65
+            L25,62 Z" />
+
+    <!-- Молния -->
+    <path
+        android:fillColor="#FFC107"
+        android:pathData="M48,51
+            L33,76
+            L49,76
+            L40,97
+            L73,65
+            L55,65
+            L65,51 Z" />
+
+    <!-- Капли дождя -->
+    <path
+        android:strokeColor="#42A5F5"
+        android:strokeWidth="4"
+        android:strokeLineCap="round"
+        android:pathData="M20,72 L14,84
+            M80,73 L74,85" />
+
+</vector>

@@ -1,0 +1,227 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F4F3E9"
+    android:fillViewport="true"
+    android:clipToPadding="false"
+    tools:context=".WeatherDetailFragment">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center_horizontal"
+        android:padding="16dp"
+        android:clipChildren="false"
+        android:clipToPadding="false">
+
+        <!-- Название города -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:cardBackgroundColor="#858350"
+            app:cardCornerRadius="16dp"
+            app:cardElevation="4dp"
+            app:strokeWidth="0dp">
+
+            <TextView
+                android:id="@+id/tvCityName"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:padding="16dp"
+                android:text="Санкт-Петербург"
+                android:textColor="#FFFFFF"
+                android:textSize="24sp"
+                android:textStyle="bold" />
+
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Контейнер погодной анимации -->
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="220dp"
+            android:layout_marginTop="12dp"
+            android:clipChildren="false"
+            android:clipToPadding="false">
+
+            <!-- Анимированное изображение погоды -->
+            <ImageView
+                android:id="@+id/ivWeather"
+                android:layout_width="160dp"
+                android:layout_height="160dp"
+                android:layout_gravity="center"
+                android:contentDescription="Изображение погоды"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ic_weather_clear"
+                android:visibility="invisible"
+                tools:visibility="visible" />
+
+            <!-- Индикатор загрузки погоды -->
+            <ProgressBar
+                android:id="@+id/progressWeather"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_gravity="center"
+                android:indeterminate="true"
+                android:indeterminateTint="#858350"
+                android:visibility="gone" />
+
+        </FrameLayout>
+
+        <!-- Текущая температура -->
+        <TextView
+            android:id="@+id/tvTemperature"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:text="— °C"
+            android:textColor="#555431"
+            android:textSize="56sp"
+            android:textStyle="bold"
+            tools:text="+22 °C" />
+
+        <!-- Описание погодных условий -->
+        <TextView
+            android:id="@+id/tvWeatherDescription"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:gravity="center"
+            android:text="Загрузка погоды..."
+            android:textColor="#555431"
+            android:textSize="22sp"
+            tools:text="Ясно" />
+
+        <!-- Карточка подробной информации -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            app:cardBackgroundColor="#FFFFFF"
+            app:cardCornerRadius="20dp"
+            app:cardElevation="4dp"
+            app:strokeColor="#D8D7C2"
+            app:strokeWidth="1dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="20dp">
+
+                <!-- Заголовок карточки -->
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Подробная информация"
+                    android:textColor="#555431"
+                    android:textSize="18sp"
+                    android:textStyle="bold" />
+
+                <!-- Ощущаемая температура -->
+                <TextView
+                    android:id="@+id/tvFeelsLike"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="20dp"
+                    android:text="Ощущается: —"
+                    android:textColor="#555431"
+                    android:textSize="18sp"
+                    tools:text="Ощущается: +24 °C" />
+
+                <!-- Разделитель -->
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginTop="12dp"
+                    android:layout_marginBottom="12dp"
+                    android:background="#E8E7DD" />
+
+                <!-- Влажность воздуха -->
+                <TextView
+                    android:id="@+id/tvHumidity"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Влажность: —"
+                    android:textColor="#555431"
+                    android:textSize="18sp"
+                    tools:text="Влажность: 65%" />
+
+                <!-- Разделитель -->
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginTop="12dp"
+                    android:layout_marginBottom="12dp"
+                    android:background="#E8E7DD" />
+
+                <!-- Скорость ветра -->
+                <TextView
+                    android:id="@+id/tvWind"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Скорость ветра: —"
+                    android:textColor="#555431"
+                    android:textSize="18sp"
+                    tools:text="Скорость ветра: 3.2 м/с" />
+
+            </LinearLayout>
+
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Кнопка обновления погоды -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnRefresh"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:layout_marginTop="24dp"
+            android:text="Обновить погоду"
+            android:textAllCaps="false"
+            android:textColor="#FFFFFF"
+            android:textSize="18sp"
+            android:elevation="4dp"
+            app:backgroundTint="#858350"
+            app:cornerRadius="16dp" />
+
+        <!-- Кнопка возвращения на карту -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnBack"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="16dp"
+            android:text="Назад к карте"
+            android:textAllCaps="false"
+            android:textColor="#FFFFFF"
+            android:textSize="18sp"
+            android:elevation="4dp"
+            app:backgroundTint="#555431"
+            app:cornerRadius="16dp" />
+
+        <!-- Повторный запуск SplashScreen -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnSplash"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:layout_marginTop="8dp"
+            android:text="Splash"
+            android:textAllCaps="false"
+            android:textColor="#FFFFFF"
+            android:textSize="18sp"
+            app:backgroundTint="#858350"
+            app:cornerRadius="16dp"
+            app:icon="@drawable/ic_weather_clear"
+            app:iconGravity="textStart"
+            app:iconSize="28dp"
+            app:iconPadding="12dp"
+            app:iconTint="@null" />
+
+
+    </LinearLayout>
+
+</ScrollView>
